@@ -62,7 +62,7 @@ void insertMap(HashMap * map, char * key, void * value) {
 
     unsigned long pos = hash(key, map->capacity);
     long capacidad = map->capacity;
-    while ((map->buckets[pos] != NULL) &&(map->buckets[pos]->key != NULL)) pos=(pos+1)%capacidad;
+    while ((map->buckets[pos] != NULL) && (is_equal(map->buckets[pos]->key, key)) == 0) pos=(pos+1)%capacidad;
     map->buckets[pos]->value = value;
     strcpy(map->buckets[pos]->key, key);
     map->size = map->size + 1;
