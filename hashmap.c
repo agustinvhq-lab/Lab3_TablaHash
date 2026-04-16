@@ -71,9 +71,10 @@ void insertMap(HashMap * map, char * key, void * value) {
         pos=(pos+1)%capacidad;
     }
 
-    if (map->buckets[pos] != NULL) map->buckets[pos] = createPair(key, value);
-
-    else
+    if (map->buckets[pos] != NULL)
+    {
+        map->buckets[pos] = createPair(key, value);
+    } else
     {
         map->buckets[pos]->value = value;
         map->buckets[pos]->key = key;
