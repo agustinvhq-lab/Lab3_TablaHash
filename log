@@ -2,3 +2,13 @@ Thu Apr 16 08:02:58 PM UTC 2026:
  tests:  0|7
 total_score: 0/60
 01ce725
+Thu Apr 16 08:10:53 PM UTC 2026: 
+ hashmap.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+Compilation failed
+In file included from test.c:5:
+hashmap.c: In function ‘insertMap’:
+hashmap.c:65:22: error: ‘Pair’ has no member named ‘data’
+   65 |     map->buckets[pos]->data = value;
+      |                      ^~
+bb645e3
