@@ -60,7 +60,7 @@ HashMap * createMap(long capacity) {
 
 void insertMap(HashMap * map, char * key, void * value) {
 
-    unsigned long pos = hash(key, map->capacity);
+    long pos = hash(key, map->capacity);
     while (map->buckets[pos] != NULL) pos++;
     map->buckets[pos]->value = value;
     map->buckets[pos]->key = key;
