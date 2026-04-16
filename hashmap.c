@@ -61,7 +61,7 @@ HashMap * createMap(long capacity) {
 void insertMap(HashMap * map, char * key, void * value) {
     if (map == NULL || key == NULL) return;
 
-    unsigned long pos = hash(key, map->capacity);
+    long pos = hash(key, map->capacity);
     while ((map->buckets[pos] != NULL) && (map->buckets[pos]->key != NULL))
     {
         if (is_equal(map->buckets[pos]->key, key) == 1)
@@ -71,7 +71,9 @@ void insertMap(HashMap * map, char * key, void * value) {
         pos=(pos+1)%map->capacity;
     }
 
-    if (map->buckets[pos] != NULL)
+    //if (map->buckets[pos]->key == NULL)
+    
+    if (map->buckets[pos] == NULL)
     {
         map->buckets[pos] = createPair(key, value);
     } else
