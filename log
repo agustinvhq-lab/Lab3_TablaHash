@@ -12,3 +12,8 @@ hashmap.c:65:22: error: ‘Pair’ has no member named ‘data’
    65 |     map->buckets[pos]->data = value;
       |                      ^~
 bb645e3
+Thu Apr 16 08:11:23 PM UTC 2026: 
+ hashmap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ tests:  0|0
+2829dc3
