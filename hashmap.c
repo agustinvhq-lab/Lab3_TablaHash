@@ -59,6 +59,7 @@ HashMap * createMap(long capacity) {
 // No inserte claves repetidas. Recuerde que el arreglo es circular. Recuerde actualizar la variable size.
 
 void insertMap(HashMap * map, char * key, void * value) {
+    if (map == NULL || key == NULL) return;
 
     unsigned long pos = hash(key, map->capacity);
     while ((map->buckets[pos] != NULL) && (map->buckets[pos]->key != NULL))
