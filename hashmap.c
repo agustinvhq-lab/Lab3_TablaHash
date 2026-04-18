@@ -145,7 +145,7 @@ Pair * firstMap(HashMap * map) {
 
     for (unsigned long i = 0; i <= map->capacity; i++)
         {
-            if (map->buckets[i] != NULL && map->buckets->key != NULL)
+            if ((map->buckets[i] != NULL) && (map->buckets[i]->key != NULL))
             {
                 map->current = i;
                 return map->buckets[i];
