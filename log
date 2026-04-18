@@ -192,3 +192,31 @@ Sat Apr 18 03:47:04 AM UTC 2026:
  tests:  5|4
 total_score: 20/60
 79a64c0
+Sat Apr 18 04:09:01 AM UTC 2026: 
+ hashmap.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+hashmap.c: In function ‘searchMap’:
+hashmap.c:100:37: error: ‘return’ with no value, in function returning non-void [-Wreturn-mismatch]
+  100 |     if (map == NULL || key == NULL) return;
+      |                                     ^~~~~~
+hashmap.c:99:8: note: declared here
+   99 | Pair * searchMap(HashMap * map,  char * key) {
+      |        ^~~~~~~~~
+hashmap.c:104:36: error: ‘return’ with no value, in function returning non-void [-Wreturn-mismatch]
+  104 |     if (map->buckets[pos] == NULL) return;
+      |                                    ^~~~~~
+hashmap.c:99:8: note: declared here
+   99 | Pair * searchMap(HashMap * map,  char * key) {
+      |        ^~~~~~~~~
+hashmap.c:106:24: error: ‘HashMap’ {aka ‘struct HashMap’} has no member named ‘key’
+  106 |     while (is_equal(map->key, key) == 0)
+      |                        ^~
+hashmap.c:109:44: error: ‘return’ with no value, in function returning non-void [-Wreturn-mismatch]
+  109 |             if (map->buckets[pos] == NULL) return;
+      |                                            ^~~~~~
+hashmap.c:99:8: note: declared here
+   99 | Pair * searchMap(HashMap * map,  char * key) {
+      |        ^~~~~~~~~
+006c3a5

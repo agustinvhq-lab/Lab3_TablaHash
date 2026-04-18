@@ -97,9 +97,21 @@ void insertMap(HashMap * map, char * key, void * value) {
 // Recuerde actualizar el índice current a la posición encontrada. Recuerde que el arreglo es circular.
 
 Pair * searchMap(HashMap * map,  char * key) {   
+    if (map == NULL || key == NULL) return;
+    
+    unsigned long pos = hash(key, map->capacity);
 
+    if (map->buckets[pos] == NULL) return;
+    
+    while (is_equal(map->key, key) == 0)
+        {
+            pos = (pos+1) % map->capacity;
+            if (map->buckets[pos] == NULL) return;
+        }
 
-    return NULL;
+    map->current = pos;
+
+    return map->buckets[pos]->value;
 }
 
 // 4. Implemente la función void eraseMap(HashMap * map, char * key). 
