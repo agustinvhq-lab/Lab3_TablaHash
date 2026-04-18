@@ -125,7 +125,7 @@ void eraseMap(HashMap * map,  char * key) {
 
     unsigned long pos = hash(key, map->capacity);
 
-    while (is_equal(map->buckets[pos]->key, key) == 0)
+    while ((map->buckets[pos] != NULL) && (is_equal(map->buckets[pos]->key, key) == 0))
         {
             pos = (pos+1) % map->capacity;
         }
