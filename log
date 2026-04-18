@@ -157,3 +157,18 @@ Thu Apr 16 09:01:07 PM UTC 2026:
  tests:  4|5
 total_score: 15/60
 a78e3d1
+Sat Apr 18 03:43:52 AM UTC 2026: 
+ hashmap.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+Compilation failed
+In file included from test.c:5:
+hashmap.c: In function ‘createMap’:
+hashmap.c:50:21: error: ‘pair’ undeclared (first use in this function); did you mean ‘Pair’?
+   50 |     map->buckets = (pair**)malloc(sizeof(pair*) * capacity);
+      |                     ^~~~
+      |                     Pair
+hashmap.c:50:21: note: each undeclared identifier is reported only once for each function it appears in
+hashmap.c:50:27: error: expected expression before ‘)’ token
+   50 |     map->buckets = (pair**)malloc(sizeof(pair*) * capacity);
+      |                           ^
+ca1bf06

@@ -46,7 +46,12 @@ int is_equal(void* key1, void* key2){
 
 HashMap * createMap(long capacity) {
 
-    return NULL;
+    HashMap * map;
+    map->buckets = (pair**)malloc(sizeof(pair*) * capacity);
+    map->capacity = capacity;
+    map->current = -1;
+
+    return map;
 }
 
 // 2. Implemente la función void insertMap(HashMap * map, char * key, void * value). 
@@ -70,8 +75,6 @@ void insertMap(HashMap * map, char * key, void * value) {
         }
         pos=(pos+1)%map->capacity;
     }
-
-    //if (map->buckets[pos]->key == NULL)
     
     if (map->buckets[pos] == NULL)
     {
