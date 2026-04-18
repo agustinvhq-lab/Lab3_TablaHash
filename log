@@ -262,3 +262,18 @@ Sat Apr 18 04:41:51 AM UTC 2026:
  tests:  11|2
 total_score: 40/60
 4faa51e
+Sat Apr 18 04:47:54 AM UTC 2026: 
+ hashmap.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+Compilation failed
+In file included from test.c:5:
+hashmap.c: In function ‘firstMap’:
+hashmap.c:150:56: error: ‘map->buckets’ is a pointer to pointer; did you mean to dereference it before applying ‘->’ to it?
+  150 |             if (map->buckets[i] != NULL && map->buckets->key != NULL)
+      |                                                        ^~
+      |                                            (*          )
+hashmap.c:146:12: error: unused variable ‘aux’ [-Werror=unused-variable]
+  146 |     Pair * aux;
+      |            ^~~
+cc1: all warnings being treated as errors
+c757016

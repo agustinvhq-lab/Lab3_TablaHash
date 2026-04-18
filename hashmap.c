@@ -143,6 +143,17 @@ void eraseMap(HashMap * map,  char * key) {
 
 Pair * firstMap(HashMap * map) {
 
+    Pair * aux;
+
+    for (unsigned long i = 0; i <= map->capacity; i++)
+        {
+            if (map->buckets[i] != NULL && map->buckets->key != NULL)
+            {
+                map->current = i;
+                return map->buckets[i];
+            }
+        }
+    
     return NULL;
 }
 
