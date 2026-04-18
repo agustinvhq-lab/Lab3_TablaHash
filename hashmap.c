@@ -111,7 +111,7 @@ Pair * searchMap(HashMap * map,  char * key) {
 
     map->current = pos;
 
-    return map->buckets[pos]->value;
+    return map->buckets[pos];
 }
 
 // 4. Implemente la función void eraseMap(HashMap * map, char * key). 
