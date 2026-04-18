@@ -277,3 +277,14 @@ hashmap.c:146:12: error: unused variable ‘aux’ [-Werror=unused-variable]
       |            ^~~
 cc1: all warnings being treated as errors
 c757016
+Sat Apr 18 04:48:26 AM UTC 2026: 
+ hashmap.c | 2 --
+ 1 file changed, 2 deletions(-)
+Compilation failed
+In file included from test.c:5:
+hashmap.c: In function ‘firstMap’:
+hashmap.c:148:56: error: ‘map->buckets’ is a pointer to pointer; did you mean to dereference it before applying ‘->’ to it?
+  148 |             if (map->buckets[i] != NULL && map->buckets->key != NULL)
+      |                                                        ^~
+      |                                            (*          )
+86197bf
