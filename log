@@ -230,3 +230,9 @@ hashmap.c:106:24: error: ‘HashMap’ {aka ‘struct HashMap’} has no member 
   106 |     while (is_equal(map->key, key) == 0)
       |                        ^~
 52a98e9
+Sat Apr 18 04:10:10 AM UTC 2026: 
+ hashmap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ tests:  5|4
+total_score: 20/60
+c86251e

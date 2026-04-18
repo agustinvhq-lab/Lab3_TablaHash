@@ -103,7 +103,7 @@ Pair * searchMap(HashMap * map,  char * key) {
 
     if (map->buckets[pos] == NULL) return NULL;
     
-    while (is_equal(map->key, key) == 0)
+    while (is_equal(map->buckets[pos]->key, key) == 0)
         {
             pos = (pos+1) % map->capacity;
             if (map->buckets[pos] == NULL) return NULL;
