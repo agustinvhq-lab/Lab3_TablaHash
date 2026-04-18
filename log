@@ -172,3 +172,17 @@ hashmap.c:50:27: error: expected expression before ‘)’ token
    50 |     map->buckets = (pair**)malloc(sizeof(pair*) * capacity);
       |                           ^
 ca1bf06
+Sat Apr 18 03:44:15 AM UTC 2026: 
+ hashmap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Compilation failed
+In file included from test.c:5:
+hashmap.c: In function ‘createMap’:
+hashmap.c:50:18: error: ‘map’ is used uninitialized [-Werror=uninitialized]
+   50 |     map->buckets = (Pair**)malloc(sizeof(Pair*) * capacity);
+      |     ~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+hashmap.c:49:15: note: ‘map’ was declared here
+   49 |     HashMap * map;
+      |               ^~~
+cc1: all warnings being treated as errors
+e1101da

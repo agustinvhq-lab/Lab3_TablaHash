@@ -47,7 +47,7 @@ int is_equal(void* key1, void* key2){
 HashMap * createMap(long capacity) {
 
     HashMap * map;
-    map->buckets = (pair**)malloc(sizeof(pair*) * capacity);
+    map->buckets = (Pair**)malloc(sizeof(Pair*) * capacity);
     map->capacity = capacity;
     map->current = -1;
 
