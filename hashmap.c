@@ -120,9 +120,19 @@ Pair * searchMap(HashMap * map,  char * key) {
 // No elimine el par, sólo invalídelo asignando NULL a la clave (pair->key=NULL). 
 // Recuerde actualizar la variable size.
 
-void eraseMap(HashMap * map,  char * key) {    
+void eraseMap(HashMap * map,  char * key) {
+    if (map == NULL || key == NULL) return;
 
+    unsigned long pos = hash(key, map->capacity);
 
+    while (is_equal(map->buckets[pos]->key, key) == 0)
+        {
+            pos = (pos+1) % map->capacity;
+        }
+
+    map->buckets[pos]->key = NULL;
+    map->size--;
+    return;
 }
 
 // 5. Implemente las funciones para recorrer la estructura: Pair * firstMap(HashMap * map) retorna el primer Pair válido del arreglo buckets. 
