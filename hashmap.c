@@ -165,7 +165,6 @@ Pair * nextMap(HashMap * map) {
                 return map->buckets[i];
             }
         }
-
     return NULL;
 }
 
@@ -184,7 +183,17 @@ Pair * nextMap(HashMap * map) {
 void enlarge(HashMap * map) {
     enlarge_called = 1; //no borrar (testing purposes)
 
+    Pair** old_buckets = map->buckets;
+    map->capacity *= 2;
+    map->buckets = (Pair**)malloc(sizeof(Pair*) * map->capacity);
+    map->size = 0;
 
+    for (unsigned long i = 0; i <= (map->capacity/2) ; i++)
+        {
+            if(old_buckets[i] != NULL && old_buckets[i]->key != NULL) insert(map, old_buckets[i]->key, old_buckets[i]->value);
+        }
+
+    return;
 }
 
 
